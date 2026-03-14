@@ -13,6 +13,10 @@ export default function Board() {
             ) : (
                 <h3>Next Player: {nextPlayer}</h3>
             )}
+
+            <div className="board">
+
+            </div>
         </div>
     )
 }
