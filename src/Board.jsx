@@ -3,7 +3,13 @@ import { useState } from "react"
 export default function Board() {
     const [board, setBoard] = useState(Array(9).fill(""));
     const [nextPlayer, setNextPlayer] = useState("X");
-    const [winner, setWinner] = useState();
+    const [winner, setWinner] = useState("");
+
+    const ResetGame = () => {
+        setBoard(Array(9).fill(""));
+        setWinner("");
+        setNextPlayer("X");
+    }
 
     return (
         <div className="game">
@@ -15,8 +21,19 @@ export default function Board() {
             )}
 
             <div className="board">
-
+                {board.map((value, index) => (
+                    <button 
+                        key={index}
+                        className="square"
+                    >   
+                        {value}
+                    </button>
+                ))}
             </div>
+
+            <button id="reset" onClick={ResetGame}>
+                Reset
+            </button>
         </div>
     )
 }
