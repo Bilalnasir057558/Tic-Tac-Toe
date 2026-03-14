@@ -5,6 +5,17 @@ export default function Board() {
     const [nextPlayer, setNextPlayer] = useState("X");
     const [winner, setWinner] = useState("");
 
+    const handleClick = (index) => {
+        if(board[index] || winner) return;
+
+        const newBoard = [...board];
+        newBoard[index] = nextPlayer;
+
+        setBoard(newBoard);
+
+        setNextPlayer(prev => prev === "X" ? "O" : "X");
+    }
+
     const ResetGame = () => {
         setBoard(Array(9).fill(""));
         setWinner("");
@@ -25,6 +36,7 @@ export default function Board() {
                     <button 
                         key={index}
                         className="square"
+                        onClick={() => handleClick(index)}
                     >   
                         {value}
                     </button>
