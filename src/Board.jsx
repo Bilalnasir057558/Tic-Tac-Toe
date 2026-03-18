@@ -18,13 +18,17 @@ export default function Board() {
 
   const calculateWinner = (newBoard) => {
     for (let [a, b, c] of winningLines) {
-      if (newBoard[a] && newBoard[a] === newBoard[b] && newBoard[a] === newBoard[c]) {
+      if (
+        newBoard[a] &&
+        newBoard[a] === newBoard[b] &&
+        newBoard[a] === newBoard[c]
+      ) {
         return newBoard[a];
       }
     }
 
-    if(newBoard.every(cell => cell !== "")) {
-        return "draw";
+    if (newBoard.every((cell) => cell !== "")) {
+      return "draw";
     }
 
     return null;
@@ -39,8 +43,8 @@ export default function Board() {
     setBoard(newBoard);
 
     const result = calculateWinner(newBoard);
-    if(result) {
-        setWinner(result);
+    if (result) {
+      setWinner(result);
     }
 
     setNextPlayer((prev) => (prev === "X" ? "O" : "X"));
